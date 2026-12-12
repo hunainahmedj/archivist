@@ -1,5 +1,6 @@
 {
   "name": "archivist",
-  "version": "0.3.0",
+  "author": { "name": "Hunain Ahmed Jilani" },
+  "version": "0.4.0",
   "description": "Documentation system: docs-repo template, session-end doc gate (Claude + Codex), /archivist-init scaffolding, /archivist-audit sync checks, and a canonical doc-writing rulebook"
 }

@@ -55,6 +55,19 @@ d = json.load(open(sys.argv[1]))
 k = sys.argv[2]
 if k == "layout":
     print(d.get("layout", ""))
+elif k == "guide" and "guide" in d:
+    from pathlib import Path
+    root = Path(sys.argv[1]).resolve().parent
+    name = d["guide"]
+    try:
+        if not isinstance(name, str) or not name.isprintable() or Path(name).is_absolute():
+            raise ValueError()
+        path = (root / name).resolve(strict=True)
+        if not path.is_file() or path.suffix != ".md":
+            raise ValueError()
+        print(path.relative_to(root))
+    except (OSError, ValueError, RuntimeError):
+        print("!invalid")
 elif k == "repos":
     for r in d.get("repos", []):
         print(r["path"])
@@ -123,6 +136,15 @@ if [ "$code_changed" -gt 0 ] && [ "$docs_changed" -eq 0 ]; then
     exit 0
   fi
   touch "$marker"
+  guide="$(cfg guide)"
+  if [ "$guide" = "!invalid" ]; then
+    echo "[archivist] The configured guide is invalid or missing. Check $config for a Markdown file inside the docs root before mapping code changes."
+    exit 3
+  elif [ -n "$guide" ]; then
+    echo "[archivist] Code changed. Review $docs_dir/$guide and check each affected module, journey and diagram."
+    echo "Update the relevant documentation or explain why no documentation change is needed."
+    exit 3
+  fi
   cat <<MSG
 [archivist] Code changed this session but documentation did not.
 Before finishing, walk the checklist:

@@ -75,6 +75,31 @@ From your project's workspace root:
 
 It interviews you (layout, repos and their roles, tracker, team), scaffolds the docs tree from the template, vendors the Codex hooks, and wires each repo's `CLAUDE.md` / `AGENTS.md` to load the briefing. From then on, the gate and `/archivist-audit` keep the tree alive.
 
+## Keep an existing documentation tree
+
+When a project already has a module map and maintenance rules, point
+`docs/.archivist.json` at its own guide. For example, an embedded project
+could use the following configuration.
+
+```json
+{
+  "project": "Example",
+  "layout": "embedded",
+  "repos": [{"path": "web", "role": "Application"}],
+  "guide": "product/reference.md"
+}
+```
+
+The optional `guide` is a relative Markdown path inside the docs directory.
+The guide should identify the module index, where decisions and dated audits
+belong, and how to verify changes. The documenting and audit skills use those
+rules. Without this field, the numbered template remains the default.
+
+Configuration alone does not install hooks. If the gate is already vendored,
+compare its local changes before updating it. A code-only change will point
+to the configured guide. Run the project checks separately, since a changed
+file anywhere under docs can satisfy the gate.
+
 ## The docs tree
 
 ```
