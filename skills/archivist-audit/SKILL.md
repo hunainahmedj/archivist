@@ -5,6 +5,22 @@ description: Audit documentation sync for an archivist project — diff git hist
 
 # /archivist-audit
 
+## Existing documentation trees
+
+Look for `guide` in the project config before using the numbered defaults below.
+When present, follow archivist-documenting for freshness and path validation,
+then use the guide for the module index, decisions, audit location and checks.
+Use the same collection and clustering method below. Map changes through the
+actual source links and routes. Include changes in the working tree separately.
+Check navigation, diagrams, feature availability, recovery and return journeys.
+Distinguish a missing document from a broken link or an unverified claim.
+Use the last recorded revision for a history audit. With no baseline, record
+the chosen scope and revision. A local structure check alone cannot establish
+history coverage. Keep module UX findings separate from documentation drift.
+Report findings, evidence and gaps per the project guide. If no report location
+is defined, report in chat. Do not generate the numbered tree, create a
+tracker or commit automatically. This completes the existing-tree workflow.
+
 ## 1. Locate and load
 
 - Find the docs root (`docs/.archivist.json` / `./` / `../docs/`). Read

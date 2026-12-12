@@ -11,6 +11,18 @@ the root is two directories above the REAL path. Installed via install.sh
 this is `~/.archivist`; as a Claude plugin it is the plugin directory.
 `template/` and `hooks/` live there.
 
+## Existing guides
+
+Inspect the docs directory before scaffolding. When it already contains a
+guide, offer to retain it. For this option, confirm the docs root, layout,
+package roles and relative path to its Markdown maintenance guide. Preserve
+existing files and config keys. Set `guide` in `.archivist.json` as shown in
+the plugin README. Keep the existing module index and decision records.
+Check that the guide resolves to a file within the docs tree. Run the
+project checks. Report whether hooks are active. Skip the numbered template,
+tracker setup, hook installation and automatic commits for this option.
+When `guide` is already configured, use archivist-documenting directly.
+
 ## 1. Interview (AskUserQuestion where possible, one topic at a time)
 
 - Project name and one-paragraph plain-language description.

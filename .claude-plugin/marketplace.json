@@ -1,5 +1,6 @@
 {
   "name": "archivist-marketplace",
+  "metadata": { "description": "Documentation skills and project checks for Claude Code" },
   "owner": { "name": "Hunain Ahmed Jilani" },
   "plugins": [
     {

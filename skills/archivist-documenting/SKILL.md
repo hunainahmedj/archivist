@@ -22,7 +22,17 @@ follow them over any default behavior.
    with local work before proceeding. An unverified fetch is not proof of fresh
    docs: disclose the limitation and retry when available. Session-start checks
    do not replace this step when starting a later feature in the same session.
-2. Read `<docs>/.archivist.json` — note `layout` (sibling/embedded) and
+2. Read `<docs>/.archivist.json`. If it declares `guide`, use the existing
+   project workflow instead of the numbered template in the remaining steps.
+   Resolve the relative Markdown path inside the docs root, including symlinks.
+   Report missing or invalid paths and do not scaffold replacements. Read the
+   whole guide. Follow its index, decisions, checks and bookkeeping. Use one
+   home per fact. Separate current behaviour from dated evidence and proposals.
+   Trace a changed journey through its entry, outcome, recovery and return.
+   Check affected diagrams against the text and verify them at desktop and
+   phone widths. State which evidence remains unverified. Stop here.
+
+   For the standard template, note `layout` (sibling/embedded) and
    `tracker` (jira → link IDs, never state; self → update
    `01-project/backlog.md`, position IS status).
 3. Read `<docs>/07-meta/documentation-guide.md` IN FULL. It defines:
